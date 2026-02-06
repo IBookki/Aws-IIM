@@ -1,0 +1,15 @@
+stages :
+ - deploy
+deploy-assets-dev:
+ image: python:3.8
+ stage: deploy
+ variables:
+  GIT_STRATEGY: fetch
+ before_script:
+ - 
+ script:
+ - python3.8 infrastructure/scripts/deploy.folder.py assets
+ only:
+  refs:
+   -dev
+  
